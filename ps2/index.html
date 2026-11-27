@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser LocalStorage Operations</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      padding: 30px 15px;
+    }
+    .panel {
+      max-width: 580px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 24px 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .panel-heading {
+      text-align: center;
+      color: #0f172a;
+      font-size: 22px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #0284c7;
+    }
+    .task-block {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .task-title {
+      font-size: 15px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .task-desc {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+    .field-row {
+      margin-bottom: 10px;
+    }
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 14px;
+      background-color: #ffffff;
+    }
+    .action-row {
+      margin-top: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 4px;
+    }
+    .btn-save {
+      background-color: #0284c7;
+    }
+    .btn-save:hover {
+      background-color: #0369a1;
+    }
+    .btn-fetch {
+      background-color: #059669;
+    }
+    .btn-fetch:hover {
+      background-color: #047857;
+    }
+    .btn-sync {
+      background-color: #7c3aed;
+    }
+    .btn-sync:hover {
+      background-color: #6d28d9;
+    }
+    .btn-delete {
+      background-color: #dc2626;
+    }
+    .btn-delete:hover {
+      background-color: #b91c1c;
+    }
+    .btn-amber {
+      background-color: #d97706;
+    }
+    .btn-amber:hover {
+      background-color: #b45309;
+    }
+    .status-text {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      min-height: 18px;
+    }
+    .text-success {
+      color: #15803d;
+    }
+    .text-info {
+      color: #0369a1;
+    }
+    .text-danger {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <h1 class="panel-heading">LocalStorage Practice Exercises</h1>
+
+    <div class="task-block">
+      <h2 class="task-title">Q1: Save Student Name</h2>
+      <div class="field-row">
+        <input type="text" id="inputStudent" placeholder="Enter full name of student">
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-save" onclick="handleStoreStudent()">Save Name</button>
+      </div>
+      <p class="status-text" id="status1"></p>
+    </div>
+
+    <div class="task-block">
+      <h2 class="task-title">Q2: Retrieve Student Name</h2>
+      <p class="task-desc">Fetch and view the student record stored in your browser.</p>
+      <div class="action-row">
+        <button type="button" class="btn btn-fetch" onclick="handleFetchStudent()">Show Student Name</button>
+      </div>
+      <p class="status-text" id="status2"></p>
+    </div>
+
+    <div class="task-block">
+      <h2 class="task-title">Q3: Save and Display Email</h2>
+      <div class="field-row">
+        <input type="email" id="inputEmail" placeholder="e.g. user@college.edu">
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-sync" onclick="handlePersistEmail()">Save & Display</button>
+      </div>
+      <p class="status-text" id="status3"></p>
+    </div>
+
+    <div class="task-block">
+      <h2 class="task-title">Q4: Remove Stored Data</h2>
+      <p class="task-desc">Clears only the student name record from browser LocalStorage.</p>
+      <div class="action-row">
+        <button type="button" class="btn btn-delete" onclick="handleClearStudent()">Remove Student Name</button>
+      </div>
+      <p class="status-text" id="status4"></p>
+    </div>
+
+    <div class="task-block">
+      <h2 class="task-title">Q5: Save and Retrieve City Name</h2>
+      <div class="field-row">
+        <input type="text" id="inputCity" placeholder="Enter city name">
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-save" onclick="handleStoreCity()">Save City</button>
+        <button type="button" class="btn btn-amber" onclick="handleFetchCity()">Retrieve City</button>
+      </div>
+      <p class="status-text" id="status5"></p>
+    </div>
+  </div>
+
+  <script>
+    function handleStoreStudent() {
+      var studentBox = document.getElementById("inputStudent");
+      var outMsg = document.getElementById("status1");
+      var studentVal = studentBox.value.trim();
+
+      if (studentVal.length > 0) {
+        localStorage.setItem("studentName", studentVal);
+        outMsg.className = "status-text text-success";
+        outMsg.textContent = "Name saved successfully!";
+      } else {
+        alert("Please enter a name");
+      }
+    }
+
+    function handleFetchStudent() {
+      var outMsg = document.getElementById("status2");
+      var storedStudent = localStorage.getItem("studentName");
+
+      if (storedStudent !== null && storedStudent !== "") {
+        outMsg.className = "status-text text-info";
+        outMsg.textContent = "Retrieved Student Name: " + storedStudent;
+      } else {
+        outMsg.className = "status-text text-danger";
+        outMsg.textContent = "No student name found in LocalStorage.";
+      }
+    }
+
+    function handlePersistEmail() {
+      var emailBox = document.getElementById("inputEmail");
+      var outMsg = document.getElementById("status3");
+      var emailVal = emailBox.value.trim();
+
+      if (emailVal.length > 0) {
+        localStorage.setItem("userEmail", emailVal);
+        var readBack = localStorage.getItem("userEmail");
+        outMsg.className = "status-text text-info";
+        outMsg.textContent = "Stored Email: " + readBack;
+      } else {
+        alert("Please enter an email address");
+      }
+    }
+
+    function handleClearStudent() {
+      var outMsg = document.getElementById("status4");
+      localStorage.removeItem("studentName");
+      outMsg.className = "status-text text-danger";
+      outMsg.textContent = "Student name has been removed from LocalStorage.";
+    }
+
+    function handleStoreCity() {
+      var cityBox = document.getElementById("inputCity");
+      var outMsg = document.getElementById("status5");
+      var cityVal = cityBox.value.trim();
+
+      if (cityVal.length > 0) {
+        localStorage.setItem("userCity", cityVal);
+        outMsg.className = "status-text text-success";
+        outMsg.textContent = "City saved successfully!";
+      } else {
+        alert("Please enter a city name");
+      }
+    }
+
+    function handleFetchCity() {
+      var outMsg = document.getElementById("status5");
+      var storedCity = localStorage.getItem("userCity");
+
+      if (storedCity !== null && storedCity !== "") {
+        outMsg.className = "status-text text-info";
+        outMsg.textContent = "Saved City: " + storedCity;
+      } else {
+        outMsg.className = "status-text text-danger";
+        outMsg.textContent = "No city found in LocalStorage.";
+      }
+    }
+  </script>
+
+</body>
+</html>

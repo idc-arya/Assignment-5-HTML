@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova 2026 - Student Symposium Registration</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+    .site-header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 24px 16px;
+      text-align: center;
+      border-bottom: 4px solid #2563eb;
+    }
+    .site-header h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .site-header p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .site-nav {
+      background-color: #1e293b;
+      text-align: center;
+      padding: 12px 0;
+    }
+    .site-nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      margin: 0 14px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .site-nav a:hover {
+      color: #60a5fa;
+    }
+    .main-layout {
+      display: flex;
+      max-width: 1080px;
+      margin: 24px auto;
+      gap: 20px;
+      padding: 0 16px;
+    }
+    .content-area {
+      flex: 3;
+    }
+    .sidebar-info {
+      flex: 1;
+      background-color: #ffffff;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      height: fit-content;
+    }
+    .sidebar-info h3 {
+      color: #0f172a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .sidebar-info ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      font-size: 13px;
+    }
+    .sidebar-info li {
+      margin-bottom: 10px;
+    }
+    .content-card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .section-heading {
+      color: #0f172a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+    .sub-article {
+      margin-bottom: 16px;
+    }
+    .sub-article h3 {
+      color: #1d4ed8;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+    .schedule-table th,
+    .schedule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 13px;
+    }
+    .schedule-table th {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .schedule-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .media-card {
+      margin-bottom: 20px;
+    }
+    .media-card h4 {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .media-card img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    video {
+      width: 100%;
+      max-height: 300px;
+      background-color: #000000;
+      border-radius: 4px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 6px;
+    }
+    iframe {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .input-row {
+      margin-bottom: 14px;
+    }
+    .input-row label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .input-row input[type="text"],
+    .input-row input[type="email"],
+    .input-row input[type="tel"],
+    .input-row input[type="date"],
+    .input-row select,
+    .input-row textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .option-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .option-group label {
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .form-actions {
+      margin-top: 18px;
+    }
+    .btn-submit {
+      background-color: #16a34a;
+      color: #ffffff;
+      padding: 9px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-submit:hover {
+      background-color: #15803d;
+    }
+    .btn-reset {
+      background-color: #64748b;
+      color: #ffffff;
+      padding: 9px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .btn-reset:hover {
+      background-color: #475569;
+    }
+    .site-footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 16px;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+    @media (max-width: 768px) {
+      .main-layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>TechNova 2026 - Annual Inter-College Technical Symposium</h1>
+    <p>Organized by Faculty of Engineering and Technology</p>
+  </header>
+
+  <nav class="site-nav">
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#register">Register</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="main-layout" id="home">
+    <main class="content-area">
+
+      <section id="events" class="content-card">
+        <h2 class="section-heading">Event Information & Schedule</h2>
+
+        <article class="sub-article">
+          <h3>Event Name: TechNova 2026</h3>
+          <p><strong>Description:</strong> TechNova is a state-level technical fest bringing together students from engineering, science, and computer applications. The event features hackathons, web design contests, technical paper presentations, and robotics showcases designed to test both theoretical and hands-on skills.</p>
+        </article>
+
+        <article class="sub-article">
+          <h3>Event Schedule</h3>
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Day & Date</th>
+                <th>Activity / Event</th>
+                <th>Time</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Day 1 - Oct 24, 2026</td>
+                <td>Opening Ceremony & Keynote</td>
+                <td>09:30 AM - 11:00 AM</td>
+                <td>Main Auditorium</td>
+              </tr>
+              <tr>
+                <td>Day 1 - Oct 24, 2026</td>
+                <td>CodeSprint & Web Hackathon</td>
+                <td>11:30 AM - 04:30 PM</td>
+                <td>Computer Lab 3 & 4</td>
+              </tr>
+              <tr>
+                <td>Day 2 - Oct 25, 2026</td>
+                <td>Paper Presentation & RoboRace</td>
+                <td>10:00 AM - 01:00 PM</td>
+                <td>Seminar Hall A</td>
+              </tr>
+              <tr>
+                <td>Day 2 - Oct 25, 2026</td>
+                <td>Award Ceremony & Valedictory</td>
+                <td>02:30 PM - 05:00 PM</td>
+                <td>Main Auditorium</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="sub-article" style="margin-top: 16px;">
+          <h3>Venue Details</h3>
+          <p><strong>Campus Venue:</strong> Dr. APJ Abdul Kalam Block, Main Campus Auditorium & Computing Facilities.</p>
+          <p><strong>Address:</strong> Knowledge City, Airport Road, Sector 12, Mohali, Punjab - 140306.</p>
+        </article>
+      </section>
+
+      <section id="gallery" class="content-card">
+        <h2 class="section-heading">Multimedia & Campus Showcase</h2>
+
+        <div class="media-card">
+          <h4>Event Poster:</h4>
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80" alt="TechNova Symposium Auditorium">
+        </div>
+
+        <div class="media-card">
+          <h4>Promotional Video:</h4>
+          <video controls poster="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&auto=format&fit=crop&q=80">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="media-card">
+          <h4>Welcome Audio Message:</h4>
+          <audio controls>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+
+        <div class="media-card">
+          <h4>Campus Location (Google Map):</h4>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d109741.02912911311!2d76.6934887!3d30.7350626!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed0be66ec96b%3A0xa5ff67f9527319fe!2sChandigarh!5e0!3m2!1sen!2sin!4v1680000000000" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section id="register" class="content-card">
+        <h2 class="section-heading">Participant Registration Form</h2>
+        <form action="#" method="post">
+
+          <div class="input-row">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required minlength="3" maxlength="50" placeholder="Enter your full name">
+          </div>
+
+          <div class="input-row">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="student@college.edu">
+          </div>
+
+          <div class="input-row">
+            <label for="phone">Phone Number * (10 Digits)</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="9876543210">
+          </div>
+
+          <div class="input-row">
+            <label for="college">College / University Name *</label>
+            <input type="text" id="college" name="college" required minlength="3" maxlength="100" placeholder="Enter your institution name">
+          </div>
+
+          <div class="input-row">
+            <label for="dept">Department *</label>
+            <input type="text" id="dept" name="dept" required placeholder="e.g. Computer Science & Engineering">
+          </div>
+
+          <div class="input-row">
+            <label for="eventSelect">Event Selection *</label>
+            <select id="eventSelect" name="eventSelect" required>
+              <option value="">-- Choose an Event --</option>
+              <option value="codesprint">CodeSprint (Speed Coding)</option>
+              <option value="hackathon">24-Hour Web Hackathon</option>
+              <option value="paper">Technical Paper Presentation</option>
+              <option value="roborace">RoboRace & Drone Challenge</option>
+              <option value="quiz">Tech Trivia Quiz</option>
+            </select>
+          </div>
+
+          <div class="input-row">
+            <label>Gender *</label>
+            <div class="option-group">
+              <label><input type="radio" name="gender" value="male" required> Male</label>
+              <label><input type="radio" name="gender" value="female"> Female</label>
+              <label><input type="radio" name="gender" value="other"> Other</label>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label>Technical Interests (Select all that apply)</label>
+            <div class="option-group">
+              <label><input type="checkbox" name="interest" value="web"> Web Development</label>
+              <label><input type="checkbox" name="interest" value="ai"> Artificial Intelligence</label>
+              <label><input type="checkbox" name="interest" value="cyber"> Cybersecurity</label>
+              <label><input type="checkbox" name="interest" value="robotics"> Robotics & IoT</label>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label for="dob">Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+
+          <div class="input-row">
+            <label for="studentId">Upload Student ID Card *</label>
+            <input type="file" id="studentId" name="studentId" required accept="image/*,.pdf">
+          </div>
+
+          <div class="input-row">
+            <label for="comments">Comments / Queries</label>
+            <textarea id="comments" name="comments" rows="4" placeholder="Write any query or special requirements..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Submit Registration</button>
+            <button type="reset" class="btn-reset">Reset Form</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <aside id="contact" class="sidebar-info">
+      <h3>Important Guidelines</h3>
+      <ul>
+        <li>Carry your college ID card on the event day.</li>
+        <li>Participants must report by 8:30 AM for registration verification.</li>
+        <li>Participation certificates will be awarded to all attendees.</li>
+        <li>Cash prizes for 1st, 2nd and 3rd rank holders in all tracks.</li>
+      </ul>
+
+      <h3 style="margin-top: 20px;">Contact Helpdesk</h3>
+      <p style="font-size: 13px; margin-bottom: 8px;"><strong>Student Coordinator:</strong><br>Aman Sharma (9876543211)</p>
+      <p style="font-size: 13px; margin-bottom: 8px;"><strong>Faculty Incharge:</strong><br>Dr. Neha Verma</p>
+      <p style="font-size: 13px;"><strong>Email:</strong><br>technova2026@college.edu</p>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 TechNova Symposium. All Rights Reserved. Designed for College Practical Assignment.</p>
+  </footer>
+
+</body>
+</html>
